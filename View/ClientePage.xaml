@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TDE3.View.ClientePage"
+             Title="Cadastro de Clientes">
+    <ScrollView>
+        <VerticalStackLayout Padding="10,0,0,0" Spacing="10">
+            <Label Text="Codigo do Cliente:"/>
+            <HorizontalStackLayout Spacing="20">
+                <Entry x:Name="txID" Placeholder="Digite o codigo do cliente" Keyboard="Numeric"/>
+                <Button x:Name="btConsultar" Text="Consultar" Clicked="btConsultar_Clicked"/>
+                <Button x:Name="btLimpar" Text="Limpar Form" Clicked="btLimpar_Clicked"/>
+            </HorizontalStackLayout>
+            <Label Text="Nome:"/>
+            <Entry x:Name="txNome" Placeholder="Digite o nome do cliente" MaxLength="50"/>
+            <Label Text="RG:"/>
+            <Entry x:Name="txRG" Placeholder="Somente numeros (ate 10 digitos)" Keyboard="Numeric" MaxLength="10"/>
+            <Label Text="Telefone:"/>
+            <Entry x:Name="txTelefone" Placeholder="DDD + numero" Keyboard="Telephone" MaxLength="16"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked"/>
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked"/>
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked"/>
+            </HorizontalStackLayout>
+
+            <SearchBar x:Name="sbBuscaCliente" Placeholder="Digite o nome do cliente..."
+                       TextChanged="sbBuscaCliente_TextChanged"/>
+
+            <RefreshView x:Name="rvListaClientes" Refreshing="rvListaClientes_Refreshing">
+                <CollectionView x:Name="lvListaClientes"
+                                HorizontalOptions="Start"
+                                SelectionMode="Single"
+                                SelectionChanged="lvListaClientes_SelectionChanged">
+                    <CollectionView.Header>
+                        <Grid ColumnDefinitions="60,200,120,140" HorizontalOptions="Start"
+                              BackgroundColor="DarkGray">
+                            <Label Grid.Column="0" Text="CODIGO" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="1" Text="NOME" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="2" Text="RG" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="3" Text="TELEFONE" FontAttributes="Bold" FontSize="17"/>
+                        </Grid>
+                    </CollectionView.Header>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="60,200,120,140" HorizontalOptions="Start" Padding="5">
+                                <Label Grid.Column="0" Text="{Binding CodigoCliente}"/>
+                                <Label Grid.Column="1" Text="{Binding Nome}"/>
+                                <Label Grid.Column="2" Text="{Binding RG}"/>
+                                <Label Grid.Column="3" Text="{Binding Telefone}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

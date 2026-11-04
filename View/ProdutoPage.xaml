@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TDE3.View.ProdutoPage"
+             Title="Cadastro de Produtos">
+    <ScrollView>
+        <VerticalStackLayout Padding="10,0,0,0" Spacing="10">
+            <Label Text="Codigo do Produto:"/>
+            <HorizontalStackLayout Spacing="20">
+                <Entry x:Name="txID" Placeholder="Digite o codigo do produto" Keyboard="Numeric"/>
+                <Button x:Name="btConsultar" Text="Consultar" Clicked="btConsultar_Clicked"/>
+                <Button x:Name="btLimpar" Text="Limpar Form" Clicked="btLimpar_Clicked"/>
+            </HorizontalStackLayout>
+            <Label Text="Nome do Produto:"/>
+            <Entry x:Name="txNome" Placeholder="Digite o nome do produto" MaxLength="50"/>
+            <Label Text="Tipo:"/>
+            <Entry x:Name="txTipo" Placeholder="Digite o tipo do produto" MaxLength="50"/>
+            <Label Text="Preco (R$):"/>
+            <Entry x:Name="txPreco" Placeholder="Ex: 19,90" Keyboard="Numeric"/>
+            <Label Text="Quantidade em Estoque:"/>
+            <Entry x:Name="txEstoque" Placeholder="Ex: 10" Keyboard="Numeric"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked"/>
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked"/>
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked"/>
+            </HorizontalStackLayout>
+
+            <SearchBar x:Name="sbBuscaProduto" Placeholder="Digite o nome do produto..."
+                       TextChanged="sbBuscaProduto_TextChanged"/>
+
+            <RefreshView x:Name="rvListaProdutos" Refreshing="rvListaProdutos_Refreshing">
+                <CollectionView x:Name="lvListaProdutos"
+                                HorizontalOptions="Start"
+                                SelectionMode="Single"
+                                SelectionChanged="lvListaProdutos_SelectionChanged">
+                    <CollectionView.Header>
+                        <Grid ColumnDefinitions="60,200,120,100,80" HorizontalOptions="Start"
+                              BackgroundColor="DarkGray">
+                            <Label Grid.Column="0" Text="CODIGO" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="1" Text="NOME" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="2" Text="TIPO" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="3" Text="PRECO" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="4" Text="ESTOQUE" FontAttributes="Bold" FontSize="17"/>
+                        </Grid>
+                    </CollectionView.Header>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="60,200,120,100,80" HorizontalOptions="Start" Padding="5">
+                                <Label Grid.Column="0" Text="{Binding CodigoProduto}"/>
+                                <Label Grid.Column="1" Text="{Binding NomeProduto}"/>
+                                <Label Grid.Column="2" Text="{Binding Tipo}"/>
+                                <Label Grid.Column="3" Text="{Binding Preco, StringFormat='R$ {0:N2}'}"/>
+                                <Label Grid.Column="4" Text="{Binding QtdEstoque}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

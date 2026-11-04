@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TDE3.View.CompraPage"
+             Title="Compra">
+    <ScrollView>
+        <VerticalStackLayout Padding="10,0,0,0" Spacing="10">
+            <Label Text="Codigo da Compra:"/>
+            <HorizontalStackLayout Spacing="20">
+                <Entry x:Name="txID" Placeholder="Digite o codigo da compra" Keyboard="Numeric"/>
+                <Button x:Name="btConsultar" Text="Consultar" Clicked="btConsultar_Clicked"/>
+                <Button x:Name="btLimpar" Text="Limpar Form" Clicked="btLimpar_Clicked"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Cliente:"/>
+            <Picker x:Name="pkCliente" Title="Selecione o cliente" ItemDisplayBinding="{Binding Nome}"/>
+            <Label Text="Data da Compra:"/>
+            <DatePicker x:Name="dpData" HorizontalOptions="Start"/>
+
+            <Label Text="Itens da compra:" FontAttributes="Bold"/>
+            <HorizontalStackLayout Spacing="10">
+                <Picker x:Name="pkProduto" Title="Produto" WidthRequest="260" ItemDisplayBinding="{Binding NomeProduto}"/>
+                <Entry x:Name="txQtd" Placeholder="Qtd" Keyboard="Numeric" WidthRequest="80"/>
+                <Button x:Name="btAddItem" Text="Adicionar item" Clicked="btAddItem_Clicked"/>
+                <Button x:Name="btRemoverItem" Text="Remover item selecionado" Clicked="btRemoverItem_Clicked"/>
+            </HorizontalStackLayout>
+
+            <CollectionView x:Name="lvItens" HorizontalOptions="Start" SelectionMode="Single">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="260,80,120" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                        <Label Grid.Column="0" Text="PRODUTO" FontAttributes="Bold" FontSize="17"/>
+                        <Label Grid.Column="1" Text="QTD" FontAttributes="Bold" FontSize="17"/>
+                        <Label Grid.Column="2" Text="PARCIAL" FontAttributes="Bold" FontSize="17"/>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="260,80,120" HorizontalOptions="Start" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding NomeProduto}"/>
+                            <Label Grid.Column="1" Text="{Binding Quantidade}"/>
+                            <Label Grid.Column="2" Text="{Binding ValorParcial, StringFormat='R$ {0:N2}'}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label x:Name="lbTotal" Text="Total: R$ 0,00" FontAttributes="Bold" FontSize="18"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked"/>
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked"/>
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Compras realizadas:" FontAttributes="Bold"/>
+            <RefreshView x:Name="rvListaCompras" Refreshing="rvListaCompras_Refreshing">
+                <CollectionView x:Name="lvListaCompras"
+                                HorizontalOptions="Start"
+                                SelectionMode="Single"
+                                SelectionChanged="lvListaCompras_SelectionChanged">
+                    <CollectionView.Header>
+                        <Grid ColumnDefinitions="60,200,110,120" HorizontalOptions="Start" BackgroundColor="DarkGray">
+                            <Label Grid.Column="0" Text="CODIGO" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="1" Text="CLIENTE" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="2" Text="DATA" FontAttributes="Bold" FontSize="17"/>
+                            <Label Grid.Column="3" Text="TOTAL" FontAttributes="Bold" FontSize="17"/>
+                        </Grid>
+                    </CollectionView.Header>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="60,200,110,120" HorizontalOptions="Start" Padding="5">
+                                <Label Grid.Column="0" Text="{Binding CodigoCompra}"/>
+                                <Label Grid.Column="1" Text="{Binding Cliente.Nome}"/>
+                                <Label Grid.Column="2" Text="{Binding DataCompra, StringFormat='{0:dd/MM/yyyy}'}"/>
+                                <Label Grid.Column="3" Text="{Binding ValorTotal, StringFormat='R$ {0:N2}'}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
